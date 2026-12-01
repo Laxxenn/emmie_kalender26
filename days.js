@@ -18,7 +18,7 @@ const CONFIG = {
   shuffle: false,
   days: [
     { day: 1, title: "Lucka 1", message: "Abomination puh.", image: "days/01/1.png", qr: "", link: "https://youtu.be/gXI5MJSR_M8" },
-    { day: 2, title: "Lucka 2", message: "Ronnys girl is dry!", image: "", qr: "", link: "https://youtu.be/GaM7hiTnjrU" },
+    { day: 2, title: "Lucka 2", message: "Ronnys girl is dry!", image: "days/02/pic.png", qr: "", link: "https://youtu.be/GaM7hiTnjrU" },
     { day: 3, title: "Lucka 3", message: "Skriv ditt meddelande här.", image: "", qr: "", link: "" },
     { day: 4, title: "Lucka 4", message: "Skriv ditt meddelande här.", image: "", qr: "", link: "" },
     { day: 5, title: "Lucka 5", message: "Skriv ditt meddelande här.", image: "", qr: "", link: "" },
