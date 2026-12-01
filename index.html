@@ -1,14 +1,18 @@
+
 <!doctype html>
 <html lang="sv">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Julkalender</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <header class="top">
     <h1 id="title"></h1>
@@ -26,24 +30,63 @@
         <p id="panel-date" class="date"></p>
         <button id="panel-close" class="close" type="button">Stäng</button>
       </div>
+
       <h2 id="panel-title"></h2>
       <p id="panel-message" class="message"></p>
+
       <figure id="panel-figure" class="figure" hidden>
         <img id="panel-image" alt="">
       </figure>
+
       <div id="panel-qr" class="qr" hidden>
         <div id="panel-qr-art" class="qr-art"></div>
         <p class="qr-note">Skanna med mobilkameran</p>
-        <a id="panel-link" class="button" href="#" target="_blank" rel="noopener" hidden>Öppna länk</a>
+
+        <a id="panel-link"
+           class="button"
+           href="#"
+           target="_blank"
+           rel="noopener"
+           hidden>
+          Öppna länk
+        </a>
       </div>
-      <p id="panel-empty" class="empty" hidden>Det finns inget bakom den här luckan än.</p>
+
+      <p id="panel-empty" class="empty" hidden>
+        Det finns inget bakom den här luckan än.
+      </p>
     </article>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/qrcode.js"></script>
-  <script src="days.js"></script>
-  <script src="app.js"></script>
+
+  <!-- Automatic cache-busting -->
+  <script>
+    (async function () {
+      const version = Date.now();
+
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = src + "?v=" + version;
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+
+      try {
+        await loadScript("days.js");
+        await loadScript("app.js");
+      } catch (error) {
+        console.error("Could not load calendar:", error);
+        document.getElementById("status").textContent =
+          "Kunde inte ladda julkalendern. Försök ladda om sidan.";
+      }
+    })();
+  </script>
+
 </body>
 </html>
